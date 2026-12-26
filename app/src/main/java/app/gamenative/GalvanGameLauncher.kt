@@ -3,7 +3,7 @@ package app.gamenative
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
+import app.gamenative.ui.util.SnackbarManager
 import com.winlator.container.ContainerManager
 
 /**
@@ -24,11 +24,7 @@ class GalvanGameLauncher : Activity() {
             intent.putExtra("app_id", gameId)
             intent.putExtra("game_source", "CUSTOM_GAME")
         } else {
-            Toast.makeText(
-                this,
-                "Galvan not found. Add the game folder as a Custom Game and play it once.",
-                Toast.LENGTH_LONG,
-            ).show()
+            SnackbarManager.show("Galvan not found. Add the game folder as a Custom Game and play it once.")
         }
 
         startActivity(intent)
@@ -48,3 +44,4 @@ class GalvanGameLauncher : Activity() {
             ?.toIntOrNull()
     }.getOrNull()
 }
+
